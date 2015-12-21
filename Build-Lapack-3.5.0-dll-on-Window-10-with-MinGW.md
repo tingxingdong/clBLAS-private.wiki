@@ -1,10 +1,12 @@
-Build Instructions to create LAPACK and LAPACKE 3.5.0 dlls for Windows with MinGW
-
-Requirements: MinGW, CMAKE 2.8.12, VS IDEs
+Environment: MinGW, CMAKE 3.4.0, VS 2015 IDEs
 Download the lapack.tgz from the netlib website and unzip.
 Download CMAKE and install it on your machine.
-Download MinGW 32 bits or MinGW-w64 and install it on your machine.
-Put the GNU runtime directory in your PATH, for me I added C:\MinGW\bin (MinGW 32 bits) in my PATH (right click on your computer icon, go to properties, advanced system settings, Environment Variables, look for the PATH variable and put 'C:\MinGW\bin;' in front of its current value)
+Download MinGW-w64 and install it on your machine.
+Choose "x86-64" for the architecture when installing MinGW-w64.
+Put the GNU runtime directory in your PATH, for me I added 
+C:\Program Files\mingw-w64\x86_64-5.2.0-posix-seh-rt_v4-rev1\mingw64\bin
+in my PATH. 
+
 Open CMAKE
 Point to your lapack-3.5.0 folder as the source code folder
 Point to a new folder where you want the build to be (not the same is better)

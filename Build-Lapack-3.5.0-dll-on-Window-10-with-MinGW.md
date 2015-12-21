@@ -12,16 +12,16 @@ in my PATH. I will use '...' to indicate my GNU compiler path in the following.
 * * 2   Point to a new folder where you want the build to be (not the same is better)
 * * 3   Click configure, check the install path if you want to have the libraries and includes in a particular location.
 Choose MinGW Makefiles as the generator in the popped up window.
-* * 4 Click "Specify native compilers" and indicate the path to the Mingw compilers.
+* * 4   Click "Specify native compilers" and indicate the path to the Mingw compilers.
 For x64, on my machine, it is "C:/.../x86_64-w64-mingw32-gfortran.exe" and the C compiler is "C:/.../bin/x86_64-w64-mingw32-gcc.exe"
-* * Set the 'BUILD_SHARED_LIBS' option to ON.
-* * Set the 'CMAKE_GNUtoMS' option to ON.
-* * Set the 'GNUtoMS_VCVARS' to the vcvar32.bat file located in your VS folder. On my computer, it is 
+* * 5 Set the 'BUILD_SHARED_LIBS' option to ON.
+* * 6 Set the 'CMAKE_GNUtoMS' option to ON.
+* * 7 Set the 'GNUtoMS_VCVARS' to the vcvar32.bat file located in your VS folder. On my computer, it is 
 C:/Program Files(x86)/Windows Visual Studio 14.0/VC/bin/vcvar32.bat. Othewise, it won't generated liblapack.lib required by the VS. 
-* * if you want to build the LAPACKE library, set the 'LAPACKE' option to ON.
-* * Click again configure until everything becomes white
-* * Click generate, that will create the mingw build.
-* * Close CMAKE
+* * 8 if you want to build the LAPACKE library, set the 'LAPACKE' option to ON.
+* * 9 Click again configure until everything becomes white
+* * 10 Click generate, that will create the mingw build.
+* Close CMAKE
 * Open a cmd prompt (Click Run.. then enter cmd)
 * Go to your build folder using the cd command
 * Type C:/.../mingw32-make.exe

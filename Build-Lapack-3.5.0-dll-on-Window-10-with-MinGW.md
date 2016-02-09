@@ -2,7 +2,7 @@ Environment: MinGW, CMAKE 3.4.0, VS 2015 IDEs. I build for x64 architecture.
 * Download the lapack.tgz from the netlib website and unzip.
 * Download CMAKE and install it on your machine.
 * Download MinGW-w64 and install it on your machine.
- Choose "x86-64" for the architecture on the pop-out window when installing MinGW-w64.
+ Choose "x86-64" for the architecture on the pop-up window when installing MinGW-w64.
 * Put the GNU runtime directory in your PATH. I added 
 C:\Program Files\mingw-w64\x86_64-5.2.0-posix-seh-rt_v4-rev1\mingw64\bin
 in my PATH. I will use 'GNU_PATH' to indicate my GNU compiler path in the following.
@@ -11,7 +11,7 @@ in my PATH. I will use 'GNU_PATH' to indicate my GNU compiler path in the follow
 * * 1.  Point to your lapack-3.5.0 folder as the source code folder
 * * 2   Point to a new folder where you want the build to be (not the same is better)
 * * 3   Click configure, check the install path if you want to have the libraries and includes in a particular location.
-Choose MinGW Makefiles as the generator in the popped up window.
+Choose "MinGW Makefiles" as the generator in the pop-up window.
 * * 4   Click "Specify native compilers" and indicate the path to the Mingw compilers.
 For x64, on my machine, it is "C:/GNU_PATH/x86_64-w64-mingw32-gfortran.exe" and the C compiler is "C:/GNU_PATH/bin/x86_64-w64-mingw32-gcc.exe"
 * * 5 Set the 'BUILD_SHARED_LIBS' option to ON.

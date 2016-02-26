@@ -14,3 +14,10 @@ git stash save -a (means all)
 git log
 //pop back files you save in last command
 git stash pop
+-----------------------------------------------------------------------
+error: pathspec 'commit'' did not match any file(s) known to git.
+
+solution: you may carelessly add an git init  just, delete it by "rm -rf .git"  
+
+
+

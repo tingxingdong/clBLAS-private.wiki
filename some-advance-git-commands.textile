@@ -19,5 +19,9 @@ error: pathspec 'commit'' did not match any file(s) known to git.
 
 solution: you may carelessly add an git init  just, delete it by "rm -rf .git"  
 
+If you change your remote project name 
+see this 
+https://blog.cloudtroopers.com/rename-github-repository-without-fear
+
 
 

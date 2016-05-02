@@ -31,5 +31,14 @@ squash command:
 squash last 12 commits
 
  the simpler git reset --soft HEAD~12 && git commit 
-
+========================================================
+How to merge with a remote named upstream
+1) git pull upstream
+2) git merge upstream/develop
+3) it will probably shows you some conflicts.to solve them 
+e.g.
+git checkout --ours -- <path>
+# or
+git checkout --theirs -- <paths>
+4) finally git commit 
 

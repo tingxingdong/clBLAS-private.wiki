@@ -5,8 +5,7 @@ git checkout existing_branch
 
 //keep password 
 git config --global credential.helper store
-//crush 6 commits into one 
-git rebase -i HEAD~6
+
 
 //save existing files not commit yet
 git stash save -a (means all)
@@ -23,5 +22,10 @@ If you change your remote project name
 see this 
 https://blog.cloudtroopers.com/rename-github-repository-without-fear
 
+squash command:
+
+squash last 12 commits
+
+ the simpler git reset --soft HEAD~12 && git commit 
 
 

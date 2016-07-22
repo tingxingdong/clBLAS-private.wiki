@@ -16,7 +16,7 @@ Choose "MinGW Makefiles" as the generator in the pop-up window.
 For x64, on my machine, it is "C:/GNU_PATH/x86_64-w64-mingw32-gfortran.exe" and the C compiler is "C:/GNU_PATH/bin/x86_64-w64-mingw32-gcc.exe"
 * * 5 Set the 'BUILD_SHARED_LIBS' option to ON.
 * * 6 Set the 'CMAKE_GNUtoMS' option to ON.
-* * 7 Set the 'GNUtoMS_VCVARS' to the vcvar32.bat file located in your VS folder. On my computer, it is 
+* * 7 Set the 'CMAKE_GNUtoMS_VCVARS' to the vcvar32.bat file located in your VS folder. On my computer, it is 
 C:/Program Files(x86)/Windows Visual Studio 14.0/VC/bin/vcvar32.bat. Otherwise, it won't generated liblapack.lib required by the VS. 
 * * 8 if you want to build the LAPACKE library, set the 'LAPACKE' option to ON.
 * * 9 Click again configure until everything becomes white

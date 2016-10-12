@@ -26,11 +26,17 @@ If you change your remote project name
 see this 
 https://blog.cloudtroopers.com/rename-github-repository-without-fear
 
-squash command:
 
-squash last 12 commits
+========================================================
+If I want to combine last 4 commits, but I have already push to my cloud_repo , I can do this in my terminal/
 
- the simpler git reset --soft HEAD~12 && git commit 
+On a branch I was able to do it like this (for the last 4 commits)
+
+git reset --soft HEAD~4
+git commit
+git push --force my_cloud_repo my_local_branch
+
+
 ========================================================
 How to merge with a remote named upstream
 1) git pull upstream

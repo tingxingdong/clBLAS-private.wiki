@@ -1,0 +1,1 @@
+After you installed a new OS. you probably have to install a lot of software, including git,docker and give them sudo privilege 

@@ -12,12 +12,29 @@ Step 2:
 
 `make AutoGemm_Tools_Profile `
 
-Step 2:
+Step 3:
 
-`./AutoGemm_Tools_Profile `
+`./AutoGemm_Tools_Profile ` bench-marking, after a while
 
 You will see *.csv and *.txt file generated at current folder. 
 where *.txt is a summary of optimal kernel configurations. 
+Trim & merge & simplify this table in *.txt
+
+Step 4: 
+
+`cd ~/clBLAS/src/library/blas/AutoGemm/`
+
+`vim AutoGemmParameters.py `, you will see a big table, add a new table ending with Navi besides Hawaii, Fiji according the *.txt in last step. 
+
+Step 5: 
+
+`python AutoGemm.py --opencl-compiler-version 1.2 --architecture Navi`
+
+`new kernels tuned for Navi will be added to AutoGemm`
+
+Step 6: 
+
+rebuild clBLAS.so again, and you are done. Optimal setting for Navi should be set up.
 
 
 

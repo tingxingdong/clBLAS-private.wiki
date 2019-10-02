@@ -30,7 +30,7 @@ Step 5:
 
 `python AutoGemm.py --opencl-compiler-version 1.2 --architecture Navi`
 
-`new kernels tuned for Navi will be added to AutoGemm`
+new kernels tuned for Navi will be added to AutoGemm
 
 Step 6: 
 

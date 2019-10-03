@@ -36,5 +36,9 @@ Step 6:
 
 rebuild clBLAS.so again, and you are done. Optimal setting for Navi should be set up.
 
+Step 7 (optional):
+
+If you want to add Navi as an cmake option, like Fiji, Hawaii. `cd ~/clBLAS & grep -r Fiji *` and add Navi wherever Fiji appeared. 
+
 
 

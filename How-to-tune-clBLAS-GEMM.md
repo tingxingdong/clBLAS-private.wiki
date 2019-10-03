@@ -28,6 +28,10 @@ Step 4:
 
 Step 5: 
 
+`python AutoGemm.py -h`
+
+Edit AutoGemm.py, add "Navi" beside "Fiji" 
+
 `python AutoGemm.py --opencl-compiler-version 1.2 --architecture Navi`
 
 new kernels tuned for Navi will be added to AutoGemm

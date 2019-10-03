@@ -4,7 +4,7 @@ Step 1:
 
 `cd ~/clBLAS/src/library/blas/AutoGemm/AutoGemmTools`
 
-`vim ProfileAutoGemm.cpp`  and edit whatever you want like datatype, matrix size, etc 
+`vim ProfileAutoGemm.cpp`  read, edit whatever you want like datatype, matrix size, etc 
 
 Step 2: 
 
@@ -24,7 +24,7 @@ Step 4:
 
 `cd ~/clBLAS/src/library/blas/AutoGemm/`
 
-`vim AutoGemmParameters.py `, you will see a big table, add a new table ending with Navi besides Hawaii, Fiji according the *.txt in last step. 
+`vim AutoGemmParameters.py `, you will see a big table, add a new table ending with Navi besides Hawaii, Fiji according the *.txt in last step. Enable this table in the code to make sure it is called. 
 
 Step 5: 
 

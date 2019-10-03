@@ -13,7 +13,7 @@ Step 2:
 `make AutoGemm_Tools_Profile `
 
 Step 3:
-
+`cd ./library`
 `./AutoGemm_Tools_Profile ` bench-marking, after a while
 
 You will see *.csv and *.txt file generated at current folder. 

@@ -24,7 +24,15 @@ Step 4:
 
 `cd ~/clBLAS/src/library/blas/AutoGemm/`
 
-`vim AutoGemmParameters.py `, you will see a big table, add a new table ending with Navi besides Hawaii, Fiji according the *.txt in last step. Enable this table in the code to make sure it is called. 
+`vim AutoGemmParameters.py `, you will see two big tables ending with Hawaii, Fiji. Add the table you edited in last step. You can pick a name ending with Navi like what you see with Hawaii, Fiji. Enable you added table in the code to make sure it is called. 
+
+Notice, change a table looking like from  
+
+[  400, [ 32, 32], [ [ 64, 64], [ 48, 48], [ 80, 80] ] ],
+
+To 
+
+[  400, [ 16, 16, 2, 2], [ [ 16, 16, 4, 4], [ 16, 16, 3, 3], [ 16, 16, 5, 5] ] ],
 
 Step 5: 
 

@@ -1,5 +1,6 @@
-Read this (page)[https://github.com/tingxingdong/clBLAS-private/wiki/build-C-C---application-and-run-on-Android] first to get an idea how to build C/C++ on Android. I will talk about Way 2 **only**. 
+Read this [page](https://github.com/tingxingdong/clBLAS-private/wiki/build-C-C---application-and-run-on-Android) first to get an idea how to build C/C++ on Android. I am using the Method 2 as in this page. 
 
+Also read [NDK build](https://developer.android.com/ndk/guides/build) first. I am using the CMake build here.  
 
 # Step 1. Preparing (you can skip if you are familiar with cross-compile but only want to focus on clBLAS). 
 

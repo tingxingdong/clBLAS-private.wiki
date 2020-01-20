@@ -25,6 +25,9 @@ Andorid SDK comes with a **CMake**. It is `C:\Users\tim.dong\AppData\Local\Andro
 
 ## Step 1.2 
 
+According to my version Cmake 3.10. It cannot generate on VS studio build files on Windows, but only Ninja. 
+So you have use Ninja as your cmake generator. 
+
 
 # Step 2. Push your build exe to the phone and run it on the phone. 
 

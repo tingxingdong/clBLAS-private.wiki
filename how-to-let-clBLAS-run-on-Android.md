@@ -1,33 +1,30 @@
-Read this [page](https://github.com/tingxingdong/clBLAS-private/wiki/build-C-C---application-and-run-on-Android) first to get an idea how to build C/C++ on Android. I am using the Method 2 as in this page. 
+Read [this wiki](https://github.com/tingxingdong/clBLAS-private/wiki/build-C-C---application-and-run-on-Android) first to get an idea building C/C++ on Android. I am using the Method 2 as in this page. 
 
-Also read [NDK build](https://developer.android.com/ndk/guides/build) first. I am using the CMake build here.  
+Also read [NDK build](https://developer.android.com/ndk/guides/build) first. I am using the CMake build here, since clBLAS only deal with CMake. I do not use Cradle in CMake build.   
 
-# Step 1. Preparing (you can skip if you are familiar with cross-compile but only want to focus on clBLAS). 
+# Step 1. Preparing. 
 
-## 1.1 Install NDK (like me through Android Studio's SDK). You can also download NDK separately not through AS. 
+## 1.1 Install Android Studio, SDK, NDK 
+I skipped the installation details here, as they are easy to find on Android website and easy to follow. 
 
-Locate your ndk-bundle. 
+## 1.2 Be familiar with your ndk-bundle. 
 On my win10. It is `C:\Users\tim.dong\AppData\Local\Android\Sdk\ndk`
 On my Linux. It is `/home/tim/Android/Sdk/ndk-bundle`
 
-Take a loot what your have in your armory.  like `cd `C:\Users\tim.dong\AppData\Local\Android\Sdk\ndk\21.0.6113669\platforms\android-29\arch-arm64\usr\lib`. 
+ `cd C:\Users\tim.dong\AppData\Local\Android\Sdk\ndk\21.0.6113669\platforms\android-29\arch-arm64\usr\lib`. 
 It has tons of useful *.so you will need to link. 
-Notice here, the android's bionic libc.so (mine is 264K) is much smaller than Linux standard c library (which is glibc usually as /usr/lib/x86_64-linux-gnu/libc.so.6). 
+Notice here, the android's bionic **libc.so** (mine is 264K) is much smaller than Linux standard c library (which is glibc usually as /usr/lib/x86_64-linux-gnu/libc.so.6). 
 
-The compiler are in `C:\Users\tim.dong\AppData\Local\Android\Sdk\ndk\21.0.6113669\toolchains\aarch64-linux-android-4.9\prebuilt\windows-x86_64`
+**A standalone compiler** are in `C:\Users\tim.dong\AppData\Local\Android\Sdk\ndk\21.0.6113669\toolchains\aarch64-linux-android-4.9\prebuilt\windows-x86_64`
 
+Be Familiar with your **NDK tool-chain file**. You must have it for cross-compilation in CMake. In normal builds, CMake automatically determines the toolchain for host builds based on system introspection and defaults. In cross-compiling scenarios, a toolchain file may be specified with information about compiler and utility paths.
 
-You need to download/install Android Studio (AS) your WIN10 PC or Linux or Mac. Be familiar with AS build. 
+My tool-chain file is `C:\Users\tim.dong\AppData\Local\Android\Sdk\ndk\21.0.6113669\build\cmake\android.toolchain.cmake`
 
-## Step 1.2 There are three main ways to build code with the NDK:
+Andorid SDK comes with a **CMake**. It is `C:\Users\tim.dong\AppData\Local\Android\Sdk\cmake\3.10.2.4988404\`. You have to use Android CMake instead of system's CMake.
 
-(1) The Make-based ndk-build.
+## Step 1.2 
 
-(2) CMake.
-
-(3) Standalone toolchains for integration with other build systems, or use with configure-based projects.
-
-Here, we only use CMake, since clBLAS only deal with CMake. 
 
 # Step 2. Push your build exe to the phone and run it on the phone. 
 
@@ -64,3 +61,7 @@ chmod 777 hello
 或者在手机上安装超级终端，在终端里运行
 
 ./hello
+
+
+`adb shell `
+`ls -laR | grep file_name_you_want` to locate your want file

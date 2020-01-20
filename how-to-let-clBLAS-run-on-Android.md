@@ -1,4 +1,4 @@
-I will talk about Way 2 **only**. 
+Read this page first to get an idea how to build C/C++ on Android. I will talk about Way 2 **only**. 
 
 
 # Step 1. Preparing (you can skip if you are familiar with cross-compile but only want to focus on clBLAS). 

@@ -4,6 +4,14 @@ Way 1: You need Android Studio (AS) + NDK. You make an APK wrapping your C++ app
 
 Way 2: Cross compile (which here basically means you compile it on your x86 PC with the target ARM ISA to allow it later run on ARM based phone). You will need NDK toolkit, `adb push` the executable in to Android phone. You do not need to deal with Java and an APP, but run your executable on command line mode. You may not need AS but it is nice to have. See following for more details.
 
+For Way 2. 
+
+There are three main ways to build code with the NDK:
+
+The Make-based ndk-build.
+CMake.
+Standalone toolchains for integration with other build systems, or use with configure-based projects.
+
 Way 3: Most hacked way. No AS + NDK involved. Install like a terminal APP on your phone and "sudo apt-get software" in Android. Build everything in side Android like on a regular Linux. I do not know Way 3.   
 
 I will talk about Way 2 **only**. 

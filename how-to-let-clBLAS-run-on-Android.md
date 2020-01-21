@@ -21,7 +21,7 @@ Be Familiar with your **NDK tool-chain file**. You must have it for cross-compil
 
 My tool-chain file is `C:\Users\tim.dong\AppData\Local\Android\Sdk\ndk\21.0.6113669\build\cmake\android.toolchain.cmake`
 
-Andorid SDK comes with a **CMake**. It is `C:\Users\tim.dong\AppData\Local\Android\Sdk\cmake\3.10.2.4988404\`. You have to use Android CMake instead of system's CMake.
+Andorid SDK comes with a **CMake**. It is `C:\Users\tim.dong\AppData\Local\Android\Sdk\cmake\3.10.2.4988404\bin`. You have to use Android CMake instead of system's CMake.
 
 ## Step 1.2 
 
@@ -70,3 +70,8 @@ chmod 777 hello
 `ls -laR | grep file_name_you_want` to locate your want file.
 
 Notice, if you use Window Command Line. It is '\', for others like cmake. It should be changed to Unix style '/'
+
+. If you see 
+
+ANDROID_PLATFORM not set. Defaulting to minimum supported version
+

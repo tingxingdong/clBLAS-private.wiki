@@ -67,4 +67,6 @@ chmod 777 hello
 
 
 `adb shell `
-`ls -laR | grep file_name_you_want` to locate your want file
+`ls -laR | grep file_name_you_want` to locate your want file.
+
+Notice, if you use Window Command Line. It is '\', for others like cmake. It should be changed to Unix style '/'

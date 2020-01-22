@@ -23,15 +23,52 @@ My tool-chain file is `C:\Users\tim.dong\AppData\Local\Android\Sdk\ndk\21.0.6113
 
 Andorid SDK comes with a **CMake**. It is `C:\Users\tim.dong\AppData\Local\Android\Sdk\cmake\3.10.2.4988404\bin`. You have to use Android CMake instead of system's CMake.
 
-## Step 1.2 
+Notice, although I am using Windows. The Linux is the same. 
 
-I am using Window cmd. 
+## Step 2. 
 
-cmake ../src -DCMAKE_ANDROID_STL_TYPE=c++_shared -DNETLIB=OFF -DNETLIB_PERSISTENT_OPENCL=ON -G "Ninja"
+If on Windows. I am using cmd. 
+
+`cmake ../src -DCMAKE_ANDROID_STL_TYPE=c++_shared -DNETLIB=OFF -DNETLIB_PERSISTENT_OPENCL=ON -G "Ninja"`
 
 According to my version Cmake 3.10. It cannot generate on VS studio build files on Windows, but only Ninja. 
 So you have use Ninja as your cmake generator. 
 
+However, clBLAS.so depends on other executable, like tplgen during the building. I do not know how to handle this in cmd. So I switch to Ubuntu. 
+
+On Linux, Open a terminal. 
+
+`mkdir clBLAS_BUILD && cd clBLAS_BUILD`
+
+`cmake ../src -DCMAKE_ANDROID_API=26`
+
+`cd library `
+
+`make VERBOSE=1`
+
+During the last link step. It is important to see 
+If using NDK 16. I get
+`/home/tim/Android/Sdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android --gcc-toolchain=/home/tim/Android/Sdk/ndk-bundle/toolchains/aarch64-linux-android-4.9/prebuilt/linux-x86_64 --sysroot=/home/tim/Android/Sdk/ndk-bundle/sysroot -fPIC -isystem /home/tim/Android/Sdk/ndk-bundle/sysroot/usr/include/aarch64-linux-android -D__ANDROID_API__=21 (Do not know why not 26?) `
+`-g -DANDROID -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -Wa,--noexecstack -Wformat -Werror=format-security   -Wno-narrowing -O2 -DNDEBUG`
+
+`-Wl,--exclude-libs,libgcc.a `
+`-Wl,--exclude-libs,libatomic.a` (excluding gcc library)
+
+`--sysroot /home/tim/Android/Sdk/ndk-bundle/platforms/android-21/arch-arm64 -Wl,--build-id -Wl,--warn-shared-textrel -Wl,--fatal-warnings -Wl,--no-undefined -Wl,-z,noexecstack -Qunused-arguments -Wl,-z,relro -Wl,-z,now  -shared -Wl,-soname,libclBLAS.so -o libclBLAS.so CMakeFiles/clBLAS.dir/common/list.c.o ``
+``... ``
+``CMakeFiles/clBLAS.dir/blas/AutoGemm/UserGemmKernelSources/UserGemmClKernels.cc.o /home/tim/Mali-OpenCL/lib/libOpenCL.so -lm -latomic -lm "/home/tim/Android/Sdk/ndk-bundle/sources/cxx-stl/gnu-libstdc++/4.9/libs/arm64-v8a/libgnustl_static.a" `
+
+If using NDK 18. I get
+
+home/tim/Android/Sdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++  --target=aarch64-none-linux-android21 --gcc-toolchain=/home/tim/Android/Sdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64 --sysroot=/home/tim/Android/Sdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot -fPIC -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -Wno-narrowing -O0 -fno-limit-debug-info  -Wl,--exclude-libs,libgcc_real.a -Wl,--exclude-libs,libatomic.a -static-libstdc++ -Wl,--build-id -Wl,--fatal-warnings -Wl,--no-undefined -Qunused-arguments  -shared -Wl,-soname,libclBLAS.so -o libclBLAS.so CMakeFiles/clBLAS.dir/common/list.c.o CMakeFiles/clBLAS.dir/common/clkern.c.o ...
+CMakeFiles/clBLAS.dir/blas/AutoGemm/UserGemmKernelSources/UserGemmClKernels.cc.o /home/tim/Mali-OpenCL/lib/libOpenCL.so -Wl, -rpath /home/tim/Mali-OpenCL/lib -lm -latomic -lm 
+
+
+
+# Step 3. 
+You  might have successfully build clBLAS.so for (not on) Android or might not. You have verify it.
+open clBLAS/src/CMakelist.txt and turn `BUILD_SAMPLE = ON`.
+a sample build dir will appear. `cd sample && make ./example_sgemm VERBOSE=1`
 
 # Step 2. Push your build exe to the phone and run it on the phone. 
 

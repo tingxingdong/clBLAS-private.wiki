@@ -83,3 +83,7 @@ Q&A:
 You may have some failures in building clBLAS_tune. clBLAS_tune is not part of clBLAS.so but a nice ultility tool to have. You can ignore the failures by "cd clBLAS_BUILD/library && make". 
 
 Notice clBLAS.so does dependent on executable tplgen. tplgen is build during you build clBLAS.so, it generate clBLAS required kernels. So it is safe to use host system's like gcc to build. Then its generated source kernels will be compiled into clBLAS.so. 
+
+Download OpenCL headers 
+https://github.com/KhronosGroup/OpenCL-Headers
+find cl_version.h and add an line #define CL_TARGET_OPENCL_VERSION 200. As Mali OpenCL only support to 2.0

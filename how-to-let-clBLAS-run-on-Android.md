@@ -25,6 +25,10 @@ Andorid SDK comes with a **CMake**. It is `C:\Users\tim.dong\AppData\Local\Andro
 
 ## Step 1.2 
 
+I am using Window cmd. 
+
+cmake ../src -DCMAKE_ANDROID_STL_TYPE=c++_shared -DNETLIB=OFF -DNETLIB_PERSISTENT_OPENCL=ON -G "Ninja"
+
 According to my version Cmake 3.10. It cannot generate on VS studio build files on Windows, but only Ninja. 
 So you have use Ninja as your cmake generator. 
 
@@ -75,3 +79,7 @@ Notice, if you use Window Command Line. It is '\', for others like cmake. It sho
 
 ANDROID_PLATFORM not set. Defaulting to minimum supported version
 
+Q&A:
+You may have some failures in building clBLAS_tune. clBLAS_tune is not part of clBLAS.so but a nice ultility tool to have. You can ignore the failures by "cd clBLAS_BUILD/library && make". 
+
+Notice clBLAS.so does dependent on executable tplgen. tplgen is build during you build clBLAS.so, it generate clBLAS required kernels. So it is safe to use host system's like gcc to build. Then its generated source kernels will be compiled into clBLAS.so. 
